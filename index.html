@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Mes révisions CP</title>
+<meta name="theme-color" content="#2F6FB5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8EC; --ink:#2B2B2B; --muted:#6B6B6B; --card:#FFFFFF; --line:#E6DCC8;
+  --fr:#2F6FB5; --fr-l:#DCEBFA; --ma:#D9731A; --ma-l:#FCE7D2; --en:#7B4FB8; --en-l:#ECE2F8;
+  --ok:#2E9E4F; --ok-l:#DDF5E3; --bad:#D64545; --bad-l:#FBE1E1; --gold:#F2B705;
+  --red:#D63B3B; --blue:#2D6FD6; --c:var(--fr); --cl:var(--fr-l);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink)}
+body{font-family:'Andika','Comic Sans MS','Segoe UI',system-ui,sans-serif;touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+#app{min-height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--cl);border-bottom:3px solid var(--c)}
+.top h1{flex:1;margin:0;font-size:clamp(1.3rem,2.6vw,2rem);color:var(--ink)}
+.iconbtn{width:64px;height:64px;border-radius:20px;background:#fff;border:3px solid var(--c);font-size:2rem;display:grid;place-items:center;flex:none}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn.off{opacity:.45}
+main{flex:1;padding:20px clamp(16px,3vw,40px) 28px;display:flex;flex-direction:column}
+
+/* home */
+.hello{text-align:center;margin:8px 0 18px}
+.hello .big{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;color:var(--fr);margin:0}
+.hello p{font-size:clamp(1.2rem,2.4vw,1.7rem);margin:6px 0 0}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;flex:1;align-content:center}
+.day{min-height:clamp(220px,40vh,360px);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:28px;padding:26px 22px;text-align:center;border:4px solid var(--c);background:var(--cl);box-shadow:0 6px 0 var(--c)}
+.day:active{transform:translateY(4px);box-shadow:0 2px 0 var(--c)}
+.day .emo{font-size:4.2rem;line-height:1.1}
+.day .name{font-size:2.4rem;font-weight:700;color:var(--c)}
+.day .sub{font-size:1.25rem;margin-top:4px}
+.day .stars{margin-top:10px;font-size:1.3rem;color:var(--muted)}
+.foot{text-align:center;margin-top:24px;font-size:1.15rem}
+.foot a{color:var(--fr);font-weight:700}
+
+/* topics */
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.topic{background:#fff;border:3px solid var(--c);border-radius:24px;padding:18px 12px 14px;text-align:center;box-shadow:0 5px 0 var(--c);min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.topic:active{transform:translateY(3px);box-shadow:0 2px 0 var(--c)}
+.topic .emo{font-size:3.2rem;line-height:1.1}
+.topic .t{font-size:1.35rem;font-weight:700;line-height:1.2}
+.topic .st{font-size:1.4rem;letter-spacing:2px}
+.topic.mix{background:var(--cl)}
+.st .on{color:var(--gold)} .st .offs{color:#D8D0C0}
+
+/* quiz */
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.bar i{width:22px;height:22px;border-radius:50%;background:#E9E1D1;display:block}
+.bar i.done{background:var(--gold)} .bar i.miss{background:#BFD3EA} .bar i.now{outline:4px solid var(--c);outline-offset:2px}
+.prompt{display:flex;align-items:center;justify-content:center;gap:16px;text-align:center;font-size:clamp(1.6rem,3.3vw,2.6rem);font-weight:700;margin:6px 0 14px;line-height:1.25}
+.spk{width:72px;height:72px;border-radius:50%;background:var(--c);color:#fff;font-size:2.1rem;flex:none;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.spk:active{transform:scale(.93)}
+.spk.sm{width:56px;height:56px;font-size:1.6rem}
+.visual{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:14px;text-align:center}
+.pic{display:inline-flex;align-items:center;justify-content:center}
+.pic.emo{font-size:clamp(4.5rem,9vw,7rem);line-height:1}
+.pic svg{width:clamp(110px,16vw,170px);height:auto}
+.sentence{background:#fff;border:3px solid var(--c);border-radius:22px;padding:16px 26px;font-size:clamp(1.8rem,3.6vw,2.8rem);display:flex;align-items:center;gap:16px}
+.seqline{display:flex;gap:10px;justify-content:center}
+.seqline b{width:clamp(64px,8vw,90px);height:clamp(72px,9vw,100px);border-radius:16px;background:#fff;border:3px solid #9FB3C8;display:grid;place-items:center;font-size:clamp(2rem,4.5vw,3.2rem)}
+.seqline b.blank{border-style:dashed;border-color:var(--c);color:var(--c)}
+.grid10{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.grid10 .row{display:flex;gap:18px}
+.grid10 .g{display:flex;gap:4px;font-size:clamp(2rem,4vw,2.9rem);line-height:1}
+.posed{border-collapse:collapse;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700}
+.posed td{width:1.5em;height:1.4em;text-align:center;border:2px solid #C9D3DE;background:#fff}
+.posed td.op{border:none;background:none}
+.posed tr.hd td{border:none;background:none;font-size:.6em}
+.posed tr.res td.d,.posed tr.res td.u{border-top:5px solid var(--ink);color:#B9B9B9}
+.d{color:var(--red)} .u{color:var(--blue)}
+.bigtext{font-size:clamp(3rem,7vw,5rem);font-weight:700}
+.tip{font-size:1.2rem;color:var(--muted);width:100%;text-align:center}
+.croc{font-size:1.25rem;color:var(--muted)}
+
+.opts{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:stretch;margin-top:auto;padding-top:8px}
+.opt{min-width:clamp(140px,17vw,210px);min-height:clamp(110px,15vh,160px);padding:12px 18px;border-radius:24px;background:#fff;border:4px solid var(--c);box-shadow:0 6px 0 var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .08s}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 var(--c)}
+.opt .w{font-size:clamp(1.7rem,3.4vw,2.7rem);font-weight:700;line-height:1.15}
+.opt .e{font-size:clamp(3rem,6vw,4.6rem);line-height:1}
+.opt .l{font-size:clamp(1.1rem,2vw,1.4rem)}
+.opt svg{width:clamp(90px,11vw,130px);height:auto}
+.sw{display:inline-block;width:clamp(80px,10vw,110px);height:clamp(80px,10vw,110px);border-radius:50%;border:3px solid #555}
+.visual .sw{width:clamp(130px,16vw,180px);height:clamp(130px,16vw,180px)}
+.opt.ok{background:var(--ok-l);border-color:var(--ok);box-shadow:0 6px 0 var(--ok)}
+.opt.bad{background:var(--bad-l);border-color:var(--bad);box-shadow:0 6px 0 var(--bad);opacity:.55}
+.opt.hint{animation:pulse 1s infinite}
+.opt.used{visibility:hidden}
+.opts.seq .opt{min-width:clamp(96px,11vw,140px)}
+.slots{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:4px 0 10px}
+.slot{min-width:clamp(80px,10vw,120px);height:clamp(84px,11vw,110px);border-radius:18px;border:4px dashed #A9B8C8;background:#fff;display:grid;place-items:center;font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:700;padding:0 10px}
+.slot.full{border-style:solid;border-color:var(--ok);background:var(--ok-l)}
+.slot.s0{color:var(--red)} .slot.s1{color:var(--blue)}
+.feedback{min-height:64px;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
+.praise{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--ok)}
+.next{background:var(--ok);color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;padding:14px 36px;border-radius:999px;box-shadow:0 6px 0 #1E6B35}
+.next:active{transform:translateY(4px);box-shadow:0 2px 0 #1E6B35}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+
+/* end */
+.end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.end .stars{font-size:clamp(4rem,10vw,7rem);letter-spacing:8px}
+.end h2{font-size:clamp(2.2rem,5vw,3.4rem);margin:0;color:var(--c)}
+.end p{font-size:1.6rem;margin:0}
+.btnrow{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.btn{font-size:1.6rem;font-weight:700;padding:16px 34px;border-radius:999px;background:#fff;border:4px solid var(--c);box-shadow:0 6px 0 var(--c)}
+.btn.main{background:var(--c);color:#fff}
+.confetti{position:fixed;top:-60px;font-size:2.4rem;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+const FR='fr-FR', EN='en-GB';
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(a,n)=>shuffle(a).slice(0,n);
+const optsFrom=(c,pool,n=3)=>shuffle([c,...shuffle([...new Set(pool)].filter(x=>x!==c)).slice(0,n-1)]);
+
+/* ---------------- storage & settings ---------------- */
+const PKEY='revcp-progress-v1';
+let prog={}; try{prog=JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){}
+const saveProg=()=>{try{localStorage.setItem(PKEY,JSON.stringify(prog))}catch(e){}};
+let voiceOn=true; try{voiceOn=localStorage.getItem('revcp-voice')!=='off'}catch(e){}
+
+/* ---------------- speech & sounds ---------------- */
+let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function voiceFor(l){const n=v=>v.lang.replace('_','-');return voices.find(v=>n(v)===l)||voices.find(v=>n(v).toLowerCase().startsWith(l.slice(0,2)))}
+function speak(parts,force){
+  if((!voiceOn&&!force)||!('speechSynthesis' in window)||!parts)return;
+  speechSynthesis.cancel();
+  parts.forEach(([t,l])=>{const u=new SpeechSynthesisUtterance(t);u.lang=l||FR;const v=voiceFor(u.lang);if(v)u.voice=v;u.rate=.82;speechSynthesis.speak(u)});
+}
+let actx;
+function tone(ok){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const t0=actx.currentTime;
+  (ok?[523,659,784]:[260,200]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;
+  const s=t0+i*.11;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.22,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.28);
+  o.connect(g).connect(actx.destination);o.start(s);o.stop(s+.3)})}catch(e){}}
+
+/* ---------------- pictures ---------------- */
+const SVG={
+loto:`<svg viewBox="0 0 120 84"><rect x="4" y="4" width="112" height="76" rx="8" fill="#fff" stroke="#2F6FB5" stroke-width="5"/><path d="M41 4v76M79 4v76M4 29h112M4 55h112" stroke="#9DB8D8" stroke-width="2"/><g font-family="Arial" font-weight="700" font-size="17" text-anchor="middle" fill="#333"><text x="22" y="23">3</text><text x="98" y="23">25</text><text x="60" y="49">18</text><text x="22" y="75">9</text><text x="98" y="75">34</text></g><circle cx="60" cy="17" r="10" fill="#E53935"/><circle cx="22" cy="42" r="10" fill="#E53935"/><circle cx="98" cy="42" r="10" fill="#E53935"/><circle cx="60" cy="68" r="10" fill="#E53935"/></svg>`,
+tapis:`<svg viewBox="0 0 130 80"><g stroke="#B07A3A" stroke-width="3"><path d="M2 14h10M2 28h10M2 42h10M2 56h10M2 70h10M118 14h10M118 28h10M118 42h10M118 56h10M118 70h10"/></g><rect x="12" y="6" width="106" height="70" rx="4" fill="#D9534F" stroke="#333" stroke-width="3"/><rect x="25" y="18" width="80" height="46" rx="3" fill="#FFD166" stroke="#B5402F" stroke-width="2"/><path d="M65 24l22 17-22 17-22-17z" fill="#2F80D0" stroke="#1D4F86" stroke-width="2"/></svg>`,
+lavabo:`<svg viewBox="0 0 120 110"><rect x="52" y="60" width="16" height="46" rx="3" fill="#E8EEF3" stroke="#333" stroke-width="3"/><path d="M12 44h96a48 30 0 0 1-96 0z" fill="#F4F8FB" stroke="#333" stroke-width="3"/><rect x="8" y="40" width="104" height="8" rx="4" fill="#fff" stroke="#333" stroke-width="3"/><rect x="56" y="14" width="9" height="26" rx="2" fill="#B0BEC5" stroke="#333" stroke-width="2"/><rect x="56" y="12" width="26" height="8" rx="3" fill="#B0BEC5" stroke="#333" stroke-width="2"/><circle cx="78" cy="30" r="4" fill="#3B8FE0"/></svg>`,
+gomme:`<svg viewBox="0 0 120 70"><rect x="10" y="15" width="100" height="40" rx="8" fill="#fff" stroke="#333" stroke-width="3"/><path d="M18 15h42v40H18a8 8 0 0 1-8-8V23a8 8 0 0 1 8-8z" fill="#5B9BD5" stroke="#333" stroke-width="3"/></svg>`,
+colle:`<svg viewBox="0 0 60 120"><rect x="16" y="40" width="28" height="74" rx="5" fill="#fff" stroke="#333" stroke-width="3"/><rect x="16" y="62" width="28" height="22" fill="#FFD54F" stroke="#333" stroke-width="2"/><rect x="14" y="8" width="32" height="34" rx="6" fill="#8E5CC9" stroke="#333" stroke-width="3"/></svg>`
+};
+const isSvg=x=>x.startsWith('<svg');
+const P=x=>isSvg(x)?`<span class="pic">${x}</span>`:`<span class="pic emo">${x}</span>`;
+const oPic=(x,label)=>(isSvg(x)?x:`<span class="e">${x}</span>`)+(label?`<span class="l">${label}</span>`:'');
+const W=t=>`<span class="w">${t}</span>`;
+const spkBtn=(t,l=FR)=>`<button class="spk sm" data-say='${JSON.stringify([[t,l]]).replace(/'/g,"&#39;")}'>🔊</button>`;
+
+/* ---------------- question builders ---------------- */
+function C(prompt,say,answer,options,visual='',x={}){
+  return Object.assign({type:'choice',prompt,say:say||[[prompt,FR]],answer,visual,key:prompt+'|'+answer,
+    options:options.map(o=>typeof o==='string'?{v:o,html:W(o)}:o)},x);
+}
+function S(prompt,say,answer,pieces,visual='',x={}){
+  return Object.assign({type:'seq',prompt,say:say||[[prompt,FR]],answer,pieces,visual,key:prompt+'|'+answer.join()},x);
+}
+
+/* ================= DATA ================= */
+const DICT=[{w:'moto',s:['mo','to'],p:'🏍️'},{w:'loto',s:['lo','to'],p:SVG.loto},{w:'tapis',s:['ta','pis'],p:SVG.tapis},
+ {w:'lavabo',s:['la','va','bo'],p:SVG.lavabo},{w:'chemise',s:['che','mi','se'],p:'👔'},{w:'tomate',s:['to','ma','te'],p:'🍅'},{w:'papa',s:['pa','pa'],p:'👨'}];
+const JOURS=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const SAI=[['le printemps','🌸'],["l'été",'☀️'],["l'automne",'🍂'],["l'hiver",'❄️']];
+const MOIS_SAI=[3,3,0,0,0,1,1,1,2,2,2,3];
+const AB='abcdefghijklmnopqrstuvwxyz'.split('');
+const LNOM={a:'a',b:'bé',c:'cé',d:'dé',e:'eu',f:'èfe',g:'jé',h:'hache',i:'i',j:'ji',k:'ka',l:'èle',m:'ème',n:'ène',o:'o',p:'pé',q:'ku',r:'ère',s:'èsse',t:'té',u:'u',v:'vé',w:'double vé',x:'ixe',y:'i grec',z:'zède'};
+const NOMS=[['chat','🐱','m'],['pomme','🍎','f'],['tapis',SVG.tapis,'m'],['tomate','🍅','f'],['moto','🏍️','f'],['livre','📕','m'],
+ ['papa','👨','m'],['chemise','👔','f'],['lavabo',SVG.lavabo,'m'],['maman','👩','f'],['loto',SVG.loto,'m'],['fleur','🌸','f'],
+ ['ballon','⚽','m'],['maison','🏠','f'],['poisson','🐟','m'],['voiture','🚗','f'],['lapin','🐰','m'],['banane','🍌','f']];
+const NUMW=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'];
+const NUMEN=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+const PARTS=[['la main','✋'],['le pied','🦶'],["l'œil",'👁️'],["l'oreille",'👂'],['le nez','👃'],['la bouche','👄'],['la jambe','🦵'],['le bras','💪']];
+const SENS=[['Je vois avec…','les yeux','👀'],["J'entends avec…",'les oreilles','👂'],['Je sens les odeurs avec…','le nez','👃'],['Je goûte avec…','la langue','👅'],['Je touche avec…','les mains','✋']];
+const STORIES=[
+ {t:'Papa a une moto rouge.',q:[['Qui a une moto ?','papa',[['papa','👨'],['le chat','🐱'],['Lila','👧']]],['La moto est de quelle couleur ?','rouge',[['rouge','🔴'],['bleue','🔵'],['verte','🟢']]]]},
+ {t:'Lila mange une tomate.',q:[['Que mange Lila ?','une tomate',[['une pomme','🍎'],['une tomate','🍅'],['une banane','🍌']]],['Qui mange ?','Lila',[['Lila','👧'],['papa','👨'],['le chat','🐱']]]]},
+ {t:'Le chat dort sur le tapis.',q:[['Où dort le chat ?','sur le tapis',[['sur le tapis',SVG.tapis],['sur le lavabo',SVG.lavabo],['sur la moto','🏍️']]],['Qui dort ?','le chat',[['le chat','🐱'],['le chien','🐶'],['papa','👨']]]]},
+ {t:'Léo joue au loto avec papa.',q:[['Avec qui joue Léo ?','papa',[['papa','👨'],['maman','👩'],['Lila','👧']]],['À quoi joue Léo ?','au loto',[['au loto',SVG.loto],['au ballon','⚽'],['à la moto','🏍️']]]]},
+ {t:'Maman lave la chemise de Léo.',q:[['Que lave maman ?','la chemise',[['la chemise','👔'],['le tapis',SVG.tapis],['la tomate','🍅']]],['Qui lave la chemise ?','maman',[['maman','👩'],['papa','👨'],['Léo','👦']]]]},
+ {t:'Lila a un chat et un lapin.',q:[['Lila a un chat et…','un lapin',[['un lapin','🐰'],['un poisson','🐟'],['une moto','🏍️']]],['Combien d\'animaux a Lila ?','2',[['1','🐱'],['2','🐱🐰'],['3','🐱🐰🐟']]]]},
+];
+const COLS=[['red','#E53935','rouge'],['blue','#2F80D0','bleu'],['yellow','#FFE600','jaune'],['green','#43A047','vert'],['orange','#FB8C00','orange'],
+ ['pink','#F48FB1','rose'],['purple','#8E44AD','violet'],['brown','#8B5A2B','marron'],['black','#222222','noir'],['white','#FFFFFF','blanc']];
+const FAM=[['mum','👩','maman'],['dad','👨','papa'],['brother','👦','frère'],['sister','👧','sœur'],['baby','👶','bébé'],['grandma','👵','mamie'],['grandpa','👴','papi']];
+const DAYS_EN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const SCH=[['pencil','✏️','crayon'],['pen','🖊️','stylo'],['ruler','📏','règle'],['book','📕','livre'],['schoolbag','🎒','cartable'],['scissors','✂️','ciseaux'],['rubber',SVG.gomme,'gomme'],['glue stick',SVG.colle,'colle']];
+const WEA=[["It's sunny.",'☀️','Il fait beau.'],["It's cloudy.",'☁️','Il y a des nuages.'],["It's rainy.",'🌧️','Il pleut.'],["It's windy.",'🌬️','Il y a du vent.'],["It's snowy.",'❄️','Il neige.'],["It's stormy.",'⛈️',"Il y a de l'orage."]];
+const PRAISE=['Bravo !','Super !','Génial !','Très bien !','Excellent !','Youpi !'];
+const OBJ=['🍎','⭐','🐟','🌸','⚽','🐞','🍓','🚗'];
+
+/* ---------------- visual helpers ---------------- */
+function grid(n,e){let h='<div class="grid10">';for(let r=0;r*10<n;r++){h+='<div class="row">';for(let g=0;g<2;g++){h+='<div class="g">';for(let k=0;k<5;k++){const i=r*10+g*5+k;if(i<n)h+=`<span>${e}</span>`}h+='</div>'}h+='</div>'}return h+'</div>'}
+function sticks(d,u){const w=d*84+u*24+16;let s=`<svg viewBox="0 0 ${w} 112" style="width:${Math.min(w*1.5,640)}px;max-width:100%">`;let x=10;
+  for(let b=0;b<d;b++){for(let i=0;i<10;i++)s+=`<rect x="${x+i*6}" y="8" width="7" height="96" rx="2" fill="#F0B94A" stroke="#9C6B1E"/>`;s+=`<rect x="${x-4}" y="50" width="69" height="11" rx="3" fill="#E0473B" stroke="#A02020"/>`;x+=84}
+  for(let i=0;i<u;i++){s+=`<rect x="${x}" y="8" width="10" height="96" rx="3" fill="#F0B94A" stroke="#9C6B1E" stroke-width="1.5"/>`;x+=24}return s+'</svg>'}
+function posed(a,b,op,ans){const row=(o,n)=>`<tr><td class="op">${o}</td><td class="d">${n>=10?Math.floor(n/10):''}</td><td class="u">${n%10}</td></tr>`;
+  return `<table class="posed"><tr class="hd"><td></td><td class="d">d</td><td class="u">u</td></tr>${row('',a)}${row(op,b)}<tr class="res"><td></td><td class="d">${ans>=10?'?':''}</td><td class="u">?</td></tr></table>`}
+const seqline=arr=>`<div class="seqline">${arr.map(x=>x===null?'<b class="blank">?</b>':`<b>${x}</b>`).join('')}</div>`;
+const numOpts=(n,lo=0,hi=20)=>optsFrom(n,[n-1,n+1,n-2,n+2,n+10,n-10].filter(x=>x>=lo&&x<=hi),3).map(String);
+
+/* ================= GENERATORS ================= */
+const G={};
+G.dictee=()=>{const w=pick(DICT),m=pick(['syl','syl','let','let','read']);
+  if(m==='syl'){const pool=['ma','ri','lu','po','ne','so'].filter(s=>!w.s.includes(s));
+    return S('Je construis le mot',[['Construis le mot :',FR],[w.w,FR]],w.s,shuffle([...w.s,pick(pool)]),P(w.p)+spkBtn(w.w),{syl:true})}
+  if(m==='let'){const L=w.w.split('');const ex=sample('abdfgjnoru'.split('').filter(c=>!L.includes(c)),2);
+    return S("J'écris le mot",[['Écris le mot :',FR],[w.w,FR]],L,shuffle([...L,...ex]),P(w.p)+spkBtn(w.w))}
+  return C('Touche le mot que tu entends',[['Touche le mot :',FR],[w.w,FR]],w.w,optsFrom(w.w,DICT.map(d=>d.w),3),P(w.p)+spkBtn(w.w))};
+G.jours=()=>{const m=pick(['apres','apres','avant','ordre','ordre','combien','premier']);
+  if(m==='apres'){const i=R(0,5);return C(`Quel jour vient après ${JOURS[i]} ?`,null,JOURS[i+1],optsFrom(JOURS[i+1],JOURS,3))}
+  if(m==='avant'){const i=R(1,6);return C(`Quel jour vient avant ${JOURS[i]} ?`,null,JOURS[i-1],optsFrom(JOURS[i-1],JOURS,3))}
+  if(m==='ordre'){const s=R(0,3),a=JOURS.slice(s,s+4);return S("Je remets les jours dans l'ordre",[["Remets les jours dans l'ordre. Commence par",FR],[a[0],FR]],a,shuffle(a))}
+  if(m==='combien')return C('Combien de jours dans une semaine ?',null,'7',['5','7','12']);
+  return C('Quel est le premier jour de la semaine ?',null,'lundi',shuffle(['lundi','dimanche','mardi']))};
+G.lecture=()=>{const s=pick(STORIES),q=pick(s.q);
+  return C(q[0],[[q[0],FR]],q[1],shuffle(q[2]).map(([l,p])=>({v:l,html:oPic(p,l)})),`<div class="sentence">${s.t}${spkBtn(s.t)}</div>`,{key:s.t+q[0]})};
+G.articles=()=>{const n=pick(NOMS),m=pick(['un','le']),f=n[2]==='f';const a=m==='un'?(f?'une':'un'):(f?'la':'le');const o=m==='un'?['un','une']:['le','la'];
+  return C(`${o[0]} ou ${o[1]} ?`,[[`${o[0]} ou ${o[1]} ?`,FR],[n[0],FR]],a,o,P(n[1])+`<span class="bigtext">… ${n[0]}</span>`,{sayOk:[[a+' '+n[0],FR]]})};
+G.alphabet=()=>{const m=pick(['manque','manque','ecoute','ecoute','ordre','voyelle']);
+  if(m==='manque'){const s=R(0,22),q=AB.slice(s,s+4),k=R(0,3);const shown=q.map((x,i)=>i===k?null:x);
+    return C('Quelle lettre manque ?',null,q[k],optsFrom(q[k],AB.slice(Math.max(0,s-3),s+7),3),seqline(shown))}
+  if(m==='ecoute'){const l=pick(AB);return C('Écoute et touche la lettre',[['Touche la lettre',FR],[LNOM[l],FR]],l,optsFrom(l,AB,4),spkBtn(LNOM[l]),{key:'ec'+l})}
+  if(m==='ordre'){const s=R(0,22),a=AB.slice(s,s+4);return S("Je range les lettres dans l'ordre de l'alphabet",null,a,shuffle(a))}
+  const l=pick(AB),v='aeiouy'.includes(l)?'voyelle':'consonne';
+  return C(`La lettre « ${l} » est une…`,[['La lettre',FR],[LNOM[l],FR],['est une voyelle ou une consonne ?',FR]],v,['voyelle','consonne'],`<span class="bigtext">${l}</span>`)};
+G.corps=()=>{const m=pick(['partie','partie','sens','sens','combien']);
+  if(m==='partie'){const p=pick(PARTS);const os=shuffle([p,...sample(PARTS.filter(x=>x!==p),3)]);
+    return C(`Touche : ${p[0]}`,null,p[0],os.map(o=>({v:o[0],html:oPic(o[1])})),'',{sayOk:[[p[0],FR]]})}
+  if(m==='sens'){const s=pick(SENS);const os=shuffle([s,...sample(SENS.filter(x=>x!==s),2)]);
+    return C(s[0],null,s[1],os.map(o=>({v:o[1],html:oPic(o[2],o[1])})))}
+  return C('Combien de sens avons-nous ?',null,'5',['3','5','10'],'<span class="pic emo">👀👂👃👅✋</span>')};
+G.mois=()=>{const m=pick(['apres','apres','avant','ordre','premier','dernier','combien']);
+  if(m==='apres'){const i=R(0,10);return C(`Quel mois vient après ${MOIS[i]} ?`,null,MOIS[i+1],optsFrom(MOIS[i+1],MOIS,3))}
+  if(m==='avant'){const i=R(1,11);return C(`Quel mois vient avant ${MOIS[i]} ?`,null,MOIS[i-1],optsFrom(MOIS[i-1],MOIS,3))}
+  if(m==='ordre'){const s=R(0,9),a=MOIS.slice(s,s+3);return S("Je remets les mois dans l'ordre",[["Remets les mois dans l'ordre. Commence par",FR],[a[0],FR]],a,shuffle(a))}
+  if(m==='premier')return C("Quel est le premier mois de l'année ?",null,'janvier',shuffle(['janvier','décembre','mars']));
+  if(m==='dernier')return C("Quel est le dernier mois de l'année ?",null,'décembre',shuffle(['janvier','décembre','juin']));
+  return C("Combien de mois dans une année ?",null,'12',['7','10','12'])};
+const saiOpt=o=>({v:o[0],html:oPic(o[1],o[0])});
+G.saisons=()=>{const m=pick(['indice','indice','mois','ordre','combien','apres']);
+  if(m==='indice'){const c=pick([['Les fleurs poussent.',0],['Il fait très chaud. On va à la plage.',1],['Les feuilles tombent des arbres.',2],['Il fait froid. Il neige.',3]]);
+    return C(`${c[0]} C'est quelle saison ?`,null,SAI[c[1]][0],SAI.map(saiOpt))}
+  if(m==='mois'){const i=R(0,11);return C(`${MOIS[i][0].toUpperCase()+MOIS[i].slice(1)} : c'est quelle saison ?`,null,SAI[MOIS_SAI[i]][0],SAI.map(saiOpt))}
+  if(m==='ordre')return S("Je range les saisons dans l'ordre. Je commence par le printemps.",null,SAI.map(s=>s[0]),shuffle(SAI.map(s=>s[0])));
+  if(m==='apres'){const i=R(0,2);return C(`Après ${SAI[i][0]}, c'est…`,null,SAI[i+1][0],SAI.map(saiOpt))}
+  return C('Combien de saisons dans une année ?',null,'4',['2','4','12'],'<span class="pic emo">🌸☀️🍂❄️</span>')};
+G.hygiene=()=>{if(Math.random()<.6){const s=pick([['Je me lave les mains avant de manger.',1,'🧼'],['Je me brosse les dents le matin et le soir.',1,'🪥'],['Je tousse dans mon coude.',1,'💪'],
+    ['Je mange seulement des bonbons.',0,'🍬'],['Je ne me lave jamais.',0,'🙈'],["Je bois de l'eau.",1,'💧'],['Je mets mes doigts dans le nez.',0,'👃'],
+    ['Je prends un bain ou une douche.',1,'🛁'],['Je dors bien la nuit.',1,'😴'],['Je ne me lave pas les mains après les toilettes.',0,'🚽'],['Je mange des fruits et des légumes.',1,'🥕']]);
+    return C(s[0],[[s[0],FR],["C'est bien ou pas bien ?",FR]],s[1]?'bien':'pas bien',[{v:'bien',html:oPic('👍','bien')},{v:'pas bien',html:oPic('👎','pas bien')}],P(s[2]),{key:s[0]})}
+  const q=pick([['Pour me laver les mains, je prends…','du savon',[['du savon','🧼'],['du chocolat','🍫'],['un crayon','✏️']]],
+    ['Pour me brosser les dents, je prends…','une brosse à dents',[['une brosse à dents','🪥'],['une cuillère','🥄'],['un peigne','🪮']]],
+    ['Pour me moucher, je prends…','un mouchoir',[['un mouchoir','🤧'],['une pomme','🍎'],['un livre','📕']]],
+    ['Je me lave les mains…','avant de manger',[['avant de manger','🍽️'],['jamais','🙅'],['une fois par an','📅']]],
+    ['Je me brosse les dents…','matin et soir',[['matin et soir','🌞🌙'],['jamais','🙅'],['le dimanche','📅']]]]);
+  return C(q[0],null,q[1],shuffle(q[2]).map(([l,p])=>({v:l,html:oPic(p,l)})))};
+G.nombres=()=>{const m=pick(['compter','compter','apres','avant','suite','ecoute']);
+  if(m==='compter'){const n=R(4,20);return C('Combien y en a-t-il ?',null,String(n),numOpts(n,1,20),grid(n,pick(OBJ)),{key:'c'+n})}
+  if(m==='apres'){const n=R(0,19);return C(`Quel nombre vient juste après ${n} ?`,null,String(n+1),numOpts(n+1,0,20))}
+  if(m==='avant'){const n=R(1,20);return C(`Quel nombre vient juste avant ${n} ?`,null,String(n-1),numOpts(n-1,0,20))}
+  if(m==='suite'){const s=R(1,17),a=[s,s+1,s+2,s+3],k=R(0,3);return C('Quel nombre manque ?',null,String(a[k]),numOpts(a[k],0,20),seqline(a.map((x,i)=>i===k?null:x)))}
+  const n=R(0,20);return C('Écoute et touche le nombre',[['Touche le nombre',FR],[String(n),FR]],String(n),optsFrom(String(n),[n+1,n-1,n+10,n-10,(n%10)*10+Math.floor(n/10)].filter(x=>x>=0&&x<=20).map(String),4),spkBtn(String(n)),{key:'e'+n})};
+G.lettres=()=>{const n=R(1,10),m=pick(['mot','chiffre','points']);const pool=NUMW.slice(1);
+  if(m==='mot')return C(`Comment s'écrit ${n} en lettres ?`,null,NUMW[n],optsFrom(NUMW[n],pool,3),`<span class="bigtext">${n}</span>`);
+  if(m==='chiffre')return C(`Quel nombre est « ${NUMW[n]} » ?`,null,String(n),optsFrom(String(n),[n-1,n+1,n+2,n-2].filter(x=>x>=1&&x<=10).map(String),3),`<span class="bigtext">${NUMW[n]}</span>`);
+  return C('Combien ? Je choisis le mot.',null,NUMW[n],optsFrom(NUMW[n],[NUMW[n-1],NUMW[n+1]||NUMW[n-2]].filter(Boolean),3),grid(n,pick(OBJ)))};
+G.dizaines=()=>{const m=pick(['batons','batons','decompose','combienD','combienU']);const n=R(10,20),d=Math.floor(n/10),u=n%10;
+  if(m==='batons')return C('Combien de bâtons ?',[['Un paquet, c\'est 10. Combien de bâtons ?',FR]],String(n),numOpts(n,10,20),sticks(d,u)+'<div class="tip">1 paquet = 10 bâtons</div>',{key:'b'+n});
+  if(m==='decompose'){const t=(a,b)=>`${a} dizaine${a>1?'s':''} et ${b} unité${b>1?'s':''}`;const c=t(d,u);
+    const os=[...new Set([c,t(u||1,d),t(d,(u+2)%10)])];return C(`${n}, c'est…`,null,c,shuffle(os).map(o=>({v:o,html:`<span class="l" style="font-size:1.5rem;font-weight:700">${o}</span>`})),`<span class="bigtext"><span class="d">${d}</span><span class="u">${u}</span></span>`)}
+  if(m==='combienD')return C(`Combien de dizaines dans ${n} ?`,null,String(d),['0','1','2'],`<span class="bigtext"><span class="d">${d}</span><span class="u">${u}</span></span>`);
+  return C(`Combien d'unités dans ${n} ?`,null,String(u),optsFrom(String(u),['0','1','2','3','4','5','6','7','8','9'],3),`<span class="bigtext"><span class="d">${d}</span><span class="u">${u}</span></span>`)};
+G.comparer=()=>{const m=pick(['signe','signe','grand','petit','ranger']);
+  if(m==='signe'){const a=R(0,20),b=Math.random()<.2?a:R(0,20);const s=a<b?'<':a>b?'>':'=';
+    return C('Je choisis le bon signe',[['Quel signe ?',FR],[String(a),FR],['et',FR],[String(b),FR]],s,['<','>','='],`<div class="seqline"><b>${a}</b><b class="blank">?</b><b>${b}</b></div><div class="tip">🐊 Le crocodile ouvre la bouche vers le plus grand !</div>`,{key:a+'s'+b})}
+  if(m==='grand'||m==='petit'){const ns=sample([...Array(21).keys()],3);const c=m==='grand'?Math.max(...ns):Math.min(...ns);
+    return C(m==='grand'?'Touche le plus grand nombre':'Touche le plus petit nombre',null,String(c),ns.map(String))}
+  const ns=sample([...Array(21).keys()],4);return S('Je range du plus petit au plus grand',null,[...ns].sort((a,b)=>a-b).map(String),ns.map(String))};
+G.operations=()=>{let a,b,op,r;if(Math.random()<.5){op='+';if(Math.random()<.7){a=R(10,18);b=R(1,9-a%10||1);if(a%10+b>9)b=9-a%10}else{a=R(1,8);b=R(1,9-a)}r=a+b}
+  else{op='–';a=R(11,19);b=R(1,a%10||1);if(b>a%10)b=a%10;r=a-b}
+  if(b<1){return G.operations()}
+  return C('Je calcule. Je commence par les unités.',[[`${a} ${op==='+'?'plus':'moins'} ${b}`,FR]],String(r),optsFrom(String(r),[r+1,r-1,r+10,r-10,r+2].filter(x=>x>=0&&x<=20).map(String),3),posed(a,b,op,r),{key:a+op+b})};
+G.calcul=()=>{const m=pick(['amis','amis','doubles','plus1','probleme','probleme']);
+  if(m==='amis'){const a=R(1,9);return C(`${a} + ? = 10`,[[`${a} plus combien égale 10 ?`,FR]],String(10-a),optsFrom(String(10-a),['1','2','3','4','5','6','7','8','9'],3),`<div class="grid10"><div class="row"><div class="g">${'🔴'.repeat(Math.min(a,5))}${'🔵'.repeat(Math.max(0,5-a))}</div><div class="g">${'🔴'.repeat(Math.max(0,a-5))}${'🔵'.repeat(Math.min(5,10-a))}</div></div></div>`)}
+  if(m==='doubles'){const a=pick([1,2,3,4,5,10]);return C(`${a} + ${a} = ?`,[[`${a} plus ${a}`,FR]],String(2*a),numOpts(2*a,0,20))}
+  if(m==='plus1'){const a=R(1,19),p=Math.random()<.5;const r=p?a+1:a-1;return C(`${a} ${p?'+':'–'} 1 = ?`,[[`${a} ${p?'plus':'moins'} 1`,FR]],String(r),numOpts(r,0,20))}
+  const t=pick([
+    ()=>{const a=R(2,7),b=R(1,4);return{t:`Léo a ${a} billes. Il gagne ${b} billes. Combien de billes a-t-il ?`,v:'🔵'.repeat(a)+' + '+'🟢'.repeat(b),r:a+b}},
+    ()=>{const a=R(5,10),b=R(1,4);return{t:`Il y a ${a} oiseaux. ${b} oiseaux s'envolent. Combien d'oiseaux restent ?`,v:'🐦'.repeat(a-b)+`<span style="opacity:.3">${'🐦'.repeat(b)}</span>`,r:a-b}},
+    ()=>{const a=R(6,12),b=R(1,4);return{t:`Lila a ${a} bonbons. Elle mange ${b} bonbons. Combien de bonbons reste-t-il ?`,v:'🍬'.repeat(a-b)+`<span style="opacity:.3">${'🍬'.repeat(b)}</span>`,r:a-b}},
+    ()=>{const a=R(3,8),b=R(1,5);return{t:`Il y a ${a} pommes dans le panier. Maman ajoute ${b} pommes. Combien de pommes en tout ?`,v:'🍎'.repeat(a)+' + '+'🍎'.repeat(b),r:a+b}}])();
+  return C(t.t,null,String(t.r),numOpts(t.r,0,20),`<div style="font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.3;max-width:900px">${t.v}</div>`)};
+
+/* ---- English ---- */
+const sayOkEn=w=>({sayOk:[[w,EN]]});
+function vocab(list,picFn,ecouteTxt='Écoute et touche la bonne image'){const it=pick(list),m=pick(['ecoute','ecoute','mot','traduis']);
+  if(m==='ecoute'){const os=shuffle([it,...sample(list.filter(x=>x!==it),3)]);return C(ecouteTxt,[[it[0],EN]],it[0],os.map(o=>({v:o[0],html:picFn(o)})),spkBtn(it[0],EN),Object.assign({key:'e'+it[0]},sayOkEn(it[0])))}
+  if(m==='mot')return C('Comment dit-on en anglais ?',null,it[0],optsFrom(it[0],list.map(x=>x[0]),3),`<span class="pic">${picFn(it)}</span>`,sayOkEn(it[0]));
+  return C(`« ${it[2]} » en anglais, c'est…`,[[it[2],FR],["en anglais, c'est ?",FR]],it[0],optsFrom(it[0],list.map(x=>x[0]),3),'',sayOkEn(it[0]))}
+G.greetings=()=>{const s=pick([
+  [[['Le matin, tu arrives à l\'école. Tu dis :',FR]],'Le matin, tu arrives à l\'école. Tu dis :','Good morning!',['Good morning!','Goodbye!','Thank you!']],
+  [[['Tu pars de l\'école. Tu dis au revoir :',FR]],'Tu pars. Tu dis au revoir :','Goodbye!',['Hello!','Goodbye!','Good morning!']],
+  [[['Ta copine dit :',FR],['Hello!',EN],['Tu réponds :',FR]],'Ta copine dit « Hello! ». Tu réponds :','Hi!',['Hi!','Bye!','Thank you!']],
+  [[['On te demande :',FR],['How are you?',EN],['Tu réponds :',FR]],'On te demande « How are you? ». Tu réponds :',"I'm fine, thank you.",["I'm fine, thank you.",'My name is Lila.','Goodbye!']],
+  [[['On te demande :',FR],["What's your name?",EN],['Tu réponds :',FR]],'On te demande « What\'s your name? ». Tu réponds :','My name is Lila.',['My name is Lila.',"I'm fine.",'Good morning!']],
+  [[['Bonjour, en anglais ?',FR]],'« Bonjour » en anglais :','Hello!',['Hello!','Bye!','Thank you!']],
+  [[['Au revoir, en anglais ?',FR]],'« Au revoir » en anglais :','Goodbye!',['Hello!','Goodbye!','Good morning!']],
+  [[['Comment ça va, en anglais ?',FR]],'« Comment ça va ? » en anglais :','How are you?',['How are you?',"What's your name?",'Goodbye!']]]);
+  return C(s[1],s[0],s[2],shuffle(s[3]),'<span class="pic emo">👋</span>',sayOkEn(s[2]))};
+G.colours=()=>vocab(COLS,o=>`<span class="sw" style="background:${o[1]}"></span>`,'Écoute et touche la couleur');
+G.family=()=>vocab(FAM,o=>oPic(o[1]));
+G.school=()=>vocab(SCH,o=>oPic(o[1]));
+G.weather=()=>{const it=pick(WEA);if(Math.random()<.5){const os=shuffle([it,...sample(WEA.filter(x=>x!==it),2)]);
+    return C("What's the weather like?",[["What's the weather like?",EN]],it[0],os.map(o=>o[0]),P(it[1]),sayOkEn(it[0]))}
+  const os=shuffle([it,...sample(WEA.filter(x=>x!==it),3)]);return C('Écoute et touche la bonne image',[[it[0],EN]],it[0],os.map(o=>({v:o[0],html:oPic(o[1])})),spkBtn(it[0],EN),sayOkEn(it[0]))};
+G.days=()=>{const m=pick(['traduis','traduis','ecoute','apres','ordre']);
+  if(m==='traduis'){const i=R(0,6);return C(`« ${JOURS[i]} » en anglais, c'est…`,[[JOURS[i],FR],["en anglais, c'est ?",FR]],DAYS_EN[i],optsFrom(DAYS_EN[i],DAYS_EN,3),'',sayOkEn(DAYS_EN[i]))}
+  if(m==='ecoute'){const i=R(0,6);return C('Écoute et touche le jour',[[DAYS_EN[i],EN]],DAYS_EN[i],optsFrom(DAYS_EN[i],DAYS_EN,3),spkBtn(DAYS_EN[i],EN),{key:'e'+i})}
+  if(m==='apres'){const i=R(0,5);return C(`Quel jour vient après ${DAYS_EN[i]} ?`,[['Quel jour vient après',FR],[DAYS_EN[i],EN]],DAYS_EN[i+1],optsFrom(DAYS_EN[i+1],DAYS_EN,3),'',sayOkEn(DAYS_EN[i+1]))}
+  const s=R(0,3),a=DAYS_EN.slice(s,s+4);return S("Je remets les jours dans l'ordre",[["Remets les jours dans l'ordre. Commence par",FR],[a[0],EN]],a,shuffle(a))};
+G.numbers=()=>{const n=R(1,10),m=pick(['ecoute','ecoute','mot','compter']);
+  if(m==='ecoute')return C('Écoute et touche le nombre',[[NUMEN[n],EN]],String(n),optsFrom(String(n),['1','2','3','4','5','6','7','8','9','10'],4),spkBtn(NUMEN[n],EN),{key:'e'+n});
+  if(m==='mot')return C(`${n} en anglais, c'est…`,[[String(n),FR],["en anglais, c'est ?",FR]],NUMEN[n],optsFrom(NUMEN[n],NUMEN.slice(1),3),`<span class="bigtext">${n}</span>`,sayOkEn(NUMEN[n]));
+  return C('How many? Combien ?',[['How many?',EN]],NUMEN[n],optsFrom(NUMEN[n],[NUMEN[n-1],NUMEN[n+1]||NUMEN[n-2]].filter(x=>x&&x!=='zero'),3),grid(n,pick(OBJ)),sayOkEn(NUMEN[n]))};
+
+/* ================= MENU ================= */
+const TOPICS={
+  dictee:['La dictée','✍️'],jours:['Les jours','📅'],lecture:['Lecture','📖'],articles:['un/une le/la','🔤'],alphabet:["L'alphabet",'🅰️'],
+  corps:['Le corps et les 5 sens','🧍'],mois:["Les mois",'🗓️'],saisons:['Les saisons','🍂'],hygiene:["L'hygiène",'🧼'],
+  nombres:["Nombres jusqu'à 20",'🔢'],lettres:['Nombres en lettres','🔡'],dizaines:['Dizaines et unités','🥢'],comparer:['Comparer et ranger','🐊'],
+  operations:['Additions et soustractions','➕'],calcul:['Calcul mental et problèmes','🧠'],
+  greetings:['Greetings','👋'],colours:['Colours','🎨'],family:['Family','👨‍👩‍👧'],days:['Days of the week','📆'],numbers:['Numbers 1-10','🔟'],school:['School objects','🎒'],weather:['Weather','🌦️']
+};
+const DAYS=[
+  {id:'lundi',name:'Lundi',sub:'Français et Questionner le monde',emo:'📖🌍',c:'--fr',topics:['dictee','jours','lecture','articles','alphabet','corps','mois','saisons','hygiene']},
+  {id:'mardi',name:'Mardi',sub:'Mathématiques',emo:'🔢',c:'--ma',topics:['nombres','lettres','dizaines','comparer','operations','calcul']},
+  {id:'mercredi',name:'Mercredi',sub:'Anglais',emo:'🇬🇧',c:'--en',topics:['greetings','colours','family','days','numbers','school','weather']}];
+function setTheme(c){document.documentElement.style.setProperty('--c',`var(${c})`);document.documentElement.style.setProperty('--cl',`var(${c}-l)`)}
+const starsHtml=n=>`<span class="st">${[0,1,2].map(i=>`<span class="${i<n?'on':'offs'}">★</span>`).join('')}</span>`;
+const app=$('#app');
+let state=null, curDay=null;
+function topbar(title,back){return `<div class="top">${back?`<button class="iconbtn" data-act="${back}" aria-label="Retour">🏠</button>`:''}<h1>${title}</h1><button class="iconbtn ${voiceOn?'':'off'}" data-act="voice" aria-label="Voix">${voiceOn?'🔊':'🔇'}</button></div>`}
+
+function home(){state=null;setTheme('--fr');
+  app.innerHTML=topbar('Mes révisions CP 🌟')+`<main><div class="hello"><p class="big">Coucou !</p><p>Choisis le jour de ton examen :</p></div><div class="days">${
+    DAYS.map(d=>{const t=d.topics.reduce((s,k)=>s+(prog[k]||0),0);return `<button class="day" style="--c:var(${d.c});--cl:var(${d.c}-l)" data-day="${d.id}"><div class="emo">${d.emo}</div><div class="name">${d.name}</div><div class="sub">${d.sub}</div><div class="stars">★ ${t} / ${d.topics.length*3}</div></button>`}).join('')
+  }</div><div class="foot"><a href="Revisions_CP_Trimestre1.pdf" target="_blank" rel="noopener">📄 Les fiches à imprimer (PDF)</a></div></main>`;
+  speak([['Coucou ! Choisis le jour de ton examen.',FR]]);
+}
+function dayScreen(id){state=null;const d=DAYS.find(x=>x.id===id);curDay=d;setTheme(d.c);
+  app.innerHTML=topbar(`${d.name} – ${d.sub}`,'home')+`<main><div class="topics">${
+    d.topics.map(k=>`<button class="topic" data-topic="${k}"><div class="emo">${TOPICS[k][1]}</div><div class="t">${TOPICS[k][0]}</div>${starsHtml(prog[k]||0)}</button>`).join('')
+  }<button class="topic mix" data-topic="mix"><div class="emo">🎲</div><div class="t">Tout mélanger</div>${starsHtml(prog['mix-'+d.id]||0)}</button></div></main>`;
+}
+function makeRound(topic){const n=topic==='mix'?10:8,qs=[],keys=new Set();let tries=0;
+  while(qs.length<n&&tries<200){tries++;const k=topic==='mix'?pick(curDay.topics):topic;const q=G[k]();if(keys.has(q.key))continue;keys.add(q.key);qs.push(q)}return qs}
+function startQuiz(topic){state={topic,qs:makeRound(topic),i:0,score:0,res:[]};renderQ()}
+function renderQ(){const q=state.qs[state.i];state.wrong=0;state.pos=0;state.locked=false;
+  const title=state.topic==='mix'?`🎲 ${curDay.name} – tout mélanger`:`${TOPICS[state.topic][1]} ${TOPICS[state.topic][0]}`;
+  const bar=state.qs.map((_,k)=>`<i class="${k<state.i?(state.res[k]?'done':'miss'):k===state.i?'now':''}"></i>`).join('');
+  const opts=q.type==='seq'?q.pieces.map((p,i)=>`<button class="opt" data-pi="${i}">${W(p)}</button>`).join(''):q.options.map((o,i)=>`<button class="opt" data-oi="${i}">${o.html}</button>`).join('');
+  app.innerHTML=topbar(title,'day')+`<main><div class="bar">${bar}</div>
+    <div class="prompt"><span>${q.prompt}</span><button class="spk" data-act="sayq" aria-label="Écouter">🔊</button></div>
+    <div class="visual">${q.visual||''}</div>
+    ${q.type==='seq'?`<div class="slots">${q.answer.map((_,k)=>`<div class="slot" data-k="${k}"></div>`).join('')}</div>`:''}
+    <div class="opts ${q.type}">${opts}</div><div class="feedback" id="fb"></div></main>`;
+  setTimeout(()=>speak(q.say),250);
+}
+function good(){const q=state.qs[state.i];state.locked=true;const first=state.wrong===0;if(first)state.score++;state.res[state.i]=first;tone(true);
+  const p=pick(PRAISE);speak((q.sayOk||[]).concat([[p,FR]]),true);
+  $('#fb').innerHTML=`<span class="praise">${first?'⭐ ':''}${p}</span><button class="next" data-act="next">Suivant ➜</button>`}
+function bad(btn){state.wrong++;tone(false);btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');
+  if(state.wrong===1)speak([['Essaie encore !',FR]],true)}
+function onChoice(btn){if(state.locked)return;const q=state.qs[state.i],o=q.options[+btn.dataset.oi];
+  if(o.v===q.answer){btn.classList.add('ok');good()}
+  else{btn.classList.add('bad');btn.disabled=true;bad(btn);if(state.wrong>=2){const i=q.options.findIndex(x=>x.v===q.answer);document.querySelector(`[data-oi="${i}"]`).classList.add('hint')}}}
+function onPiece(btn){if(state.locked)return;const q=state.qs[state.i],p=q.pieces[+btn.dataset.pi],need=q.answer[state.pos];
+  if(p===need){const s=document.querySelector(`.slot[data-k="${state.pos}"]`);s.textContent=p;s.classList.add('full');if(q.syl)s.classList.add('s'+(state.pos%2));
+    btn.classList.add('used');btn.classList.remove('hint');btn.disabled=true;state.pos++;document.querySelectorAll('.opt.hint').forEach(b=>b.classList.remove('hint'));tone(true);
+    if(state.pos===q.answer.length)setTimeout(good,250)}
+  else{bad(btn);if(state.wrong>=2){const b=[...document.querySelectorAll('.opt[data-pi]')].find(b=>!b.disabled&&q.pieces[+b.dataset.pi]===need);if(b)b.classList.add('hint')}}}
+function next(){state.i++;if(state.i<state.qs.length)renderQ();else endScreen()}
+function endScreen(){const n=state.qs.length,s=state.score;const st=s>=n-1?3:s>=Math.ceil(n*.6)?2:1;
+  const key=state.topic==='mix'?'mix-'+curDay.id:state.topic;prog[key]=Math.max(prog[key]||0,st);saveProg();
+  const msg=st===3?'Champion !':st===2?'Très bien !':'Bon travail !';
+  app.innerHTML=topbar('Fini !','day')+`<main><div class="end"><div class="stars">${[0,1,2].map(i=>`<span style="color:${i<st?'var(--gold)':'#D8D0C0'}">★</span>`).join('')}</div>
+    <h2>${msg}</h2><p>${s} bonnes réponses du premier coup sur ${n}</p>
+    <div class="btnrow"><button class="btn main" data-act="again">🔁 Rejouer</button><button class="btn" data-act="day">Autre sujet</button></div></div></main>`;
+  speak([[msg+` Tu as ${st} étoile${st>1?'s':''} !`,FR]],true);
+  for(let i=0;i<(st*10);i++){const e=document.createElement('div');e.className='confetti';e.textContent=pick(['⭐','🎉','🌟','✨','🎈']);
+    e.style.left=Math.random()*100+'vw';e.style.animationDuration=(2+Math.random()*2)+'s';e.style.animationDelay=Math.random()+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5000)}}
+
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.say){speak(JSON.parse(t.dataset.say),true);return}
+  if(t.dataset.day)return dayScreen(t.dataset.day);
+  if(t.dataset.topic)return startQuiz(t.dataset.topic);
+  if(t.dataset.oi!==undefined)return onChoice(t);
+  if(t.dataset.pi!==undefined)return onPiece(t);
+  const a=t.dataset.act;
+  if(a==='home')return home();
+  if(a==='day')return curDay?dayScreen(curDay.id):home();
+  if(a==='next')return next();
+  if(a==='again')return startQuiz(state.topic);
+  if(a==='sayq'&&state)return speak(state.qs[state.i].say,true);
+  if(a==='voice'){voiceOn=!voiceOn;try{localStorage.setItem('revcp-voice',voiceOn?'on':'off')}catch(_){}t.textContent=voiceOn?'🔊':'🔇';t.classList.toggle('off',!voiceOn);if(!voiceOn)try{speechSynthesis.cancel()}catch(_){}}
+});
+home();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
